@@ -1,0 +1,5 @@
+/target
+/social-api/target
+/mock-services/target
+.env
+*.log
