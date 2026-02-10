@@ -6,19 +6,16 @@ use tower_http::trace::TraceLayer;
 use crate::cache::CacheKeys;
 use crate::AppState;
 
-/// Create the request logging layer
 pub fn request_logging() -> TraceLayer<tower_http::classify::SharedClassifier<tower_http::classify::ServerErrorsAsFailures>> {
     TraceLayer::new_for_http()
 }
 
-/// Create the rate limiting layer
 pub fn rate_limiting(_state: AppState) -> tower::layer::util::Identity {
     // Rate limiting is handled per-endpoint in the handlers
     // This is a placeholder for potential global rate limiting
     tower::layer::util::Identity::new()
 }
 
-/// Rate limit middleware function for write endpoints
 pub async fn check_write_rate_limit(
     state: &AppState,
     user_id: &str,
@@ -42,7 +39,6 @@ pub async fn check_write_rate_limit(
     }
 }
 
-/// Rate limit middleware function for read endpoints
 pub async fn check_read_rate_limit(
     state: &AppState,
     ip: &str,
@@ -66,7 +62,6 @@ pub async fn check_read_rate_limit(
     }
 }
 
-/// Rate limit information to include in response headers
 #[derive(Debug, Clone)]
 pub struct RateLimitInfo {
     pub limit: u32,
@@ -75,7 +70,6 @@ pub struct RateLimitInfo {
 }
 
 impl RateLimitInfo {
-    /// Add rate limit headers to a response
     pub fn add_headers<B>(&self, response: &mut Response<B>) {
         let headers = response.headers_mut();
         headers.insert("X-RateLimit-Limit", self.limit.into());

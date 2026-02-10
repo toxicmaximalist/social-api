@@ -1,8 +1,3 @@
-//! Singleflight pattern implementation for cache stampede prevention
-//!
-//! Ensures that only one request fetches data from the database when
-//! multiple requests ask for the same cache key simultaneously.
-
 use dashmap::DashMap;
 use std::future::Future;
 use std::sync::Arc;
